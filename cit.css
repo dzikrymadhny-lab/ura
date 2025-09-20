@@ -1,0 +1,329 @@
+:root {
+  --primary-bg: #181926;
+  --secondary-bg: #27283a;
+  --accent: #00f2a9;
+  --white: #fff;
+  --gray: #b3b3b3;
+  --border-radius: 18px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.12);
+  --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--primary-bg);
+  color: var(--white);
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--secondary-bg);
+  padding: 1.2em 2em;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 2em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2em;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s;
+}
+nav ul li a:hover {
+  color: var(--accent);
+}
+
+.language-switch button {
+  background: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  margin-left: 1em;
+  padding: 0.3em 0.8em;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+
+.language-switch button.active,
+.language-switch button:hover {
+  background: var(--accent);
+  color: var(--secondary-bg);
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  font-size: 2em;
+  color: var(--white);
+  cursor: pointer;
+  display: none;
+}
+
+/* Responsive nav */
+@media (max-width: 900px) {
+  nav {
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 2em;
+    background: var(--secondary-bg);
+    padding: 1.5em 2em;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    min-width: 220px;
+    z-index: 99;
+  }
+  .hamburger {
+    display: block;
+  }
+  nav.hidden {
+    display: none;
+  }
+}
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 5em 2em 3em 2em;
+  background: linear-gradient(135deg, var(--secondary-bg) 60%, var(--primary-bg) 100%);
+}
+.hero h1 {
+  font-size: 3em;
+  margin: 0.2em 0;
+}
+.hero .subtitle {
+  font-size: 1.5em;
+  color: var(--accent);
+  margin-bottom: 1.2em;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--secondary-bg);
+  border: none;
+  padding: 0.8em 2em;
+  font-size: 1em;
+  border-radius: var(--border-radius);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover {
+  background: var(--white);
+  color: var(--accent);
+}
+
+/* Technology */
+.tech {
+  padding: 3em 2em;
+  text-align: center;
+}
+.tech h2 {
+  font-size: 2em;
+  margin-bottom: 1.5em;
+}
+.tech-icons {
+  display: flex;
+  justify-content: center;
+  gap: 3em;
+  flex-wrap: wrap;
+}
+.tech-item {
+  background: var(--secondary-bg);
+  padding: 1.2em 2em;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 2.3em;
+  color: var(--accent);
+  margin-bottom: 1em;
+  transition: transform 0.2s;
+}
+.tech-item:hover {
+  transform: translateY(-7px) scale(1.08);
+  background: var(--accent);
+  color: var(--secondary-bg);
+}
+.tech-item span {
+  font-size: 0.6em;
+  color: var(--white);
+  margin-top: 0.7em;
+  font-weight: 700;
+}
+
+/* About */
+.about {
+  padding: 3em 2em;
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius);
+  margin: 2em auto;
+  max-width: 750px;
+  box-shadow: var(--shadow);
+}
+.about h2 {
+  color: var(--accent);
+  font-size: 2em;
+  margin-bottom: 1em;
+}
+
+/* Education */
+.education {
+  padding: 3em 2em;
+  max-width: 750px;
+  margin: 2em auto;
+}
+.education h2 {
+  font-size: 2em;
+  color: var(--accent);
+  margin-bottom: 1em;
+}
+.edu-list, .exp-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.2em;
+}
+.edu-list li, .exp-list li {
+  background: var(--secondary-bg);
+  margin-bottom: 0.7em;
+  padding: 1em;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  color: var(--gray);
+  font-size: 1.05em;
+}
+.edu-list li strong {
+  color: var(--white);
+}
+.education h3 {
+  color: var(--accent);
+  margin-top: 1.4em;
+}
+
+/* Contact */
+.contact {
+  padding: 3em 2em;
+  text-align: center;
+}
+.contact h2 {
+  font-size: 2em;
+  color: var(--accent);
+  margin-bottom: 1.5em;
+}
+.contact-list {
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+  flex-wrap: wrap;
+}
+.contact-item {
+  background: var(--secondary-bg);
+  color: var(--accent);
+  padding: 1.2em 2em;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: 1.5em;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.2s, background 0.2s;
+}
+.contact-item:hover {
+  background: var(--accent);
+  color: var(--secondary-bg);
+  transform: scale(1.08);
+}
+.contact-item i {
+  font-size: 1.5em;
+}
+
+/* Achievements */
+.achievements {
+  padding: 3em 2em;
+  max-width: 750px;
+  margin: 2em auto;
+}
+.achievements h2 {
+  font-size: 2em;
+  color: var(--accent);
+  margin-bottom: 1.5em;
+}
+.achievement-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2em;
+  justify-content: center;
+}
+.achievement-item {
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 1.2em;
+  text-align: center;
+  width: min(340px,100%);
+}
+.achievement-item img {
+  max-width: 100%;
+  border-radius: var(--border-radius);
+  margin-bottom: 0.9em;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.14);
+}
+.achievement-item span {
+  color: var(--white);
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+/* General Responsive */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 2em;
+  }
+  .tech-icons {
+    flex-direction: column;
+    gap: 1em;
+  }
+  .contact-list {
+    flex-direction: column;
+    gap: 1em;
+  }
+  .achievement-list {
+    flex-direction: column;
+    gap: 1em;
+  }
+}
